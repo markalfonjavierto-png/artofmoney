@@ -13,6 +13,7 @@ from app.providers.material.common import normalize_api_keys
 from app.providers.material.registry import MATERIAL_PROVIDER_REGISTRY
 from app.services import (
     aigei,
+    beatapi_video,
     hiapi_video,
     infistar_video,
     jalapeno_video,
@@ -127,6 +128,7 @@ def configured_material_providers(settings, groups, codex_connected=False):
             "pixelrouter": bool(pixelrouter_video.get_api_key(settings)),
             "martllm": bool(martllm_video.get_api_key(settings)),
             "imagineart": bool(imagineart_video.get_api_key(settings)),
+            "beatapi": bool(beatapi_video.get_api_key(settings)),
             "hiapi": bool(hiapi_video.get_api_key(settings)),
             "muapi": muapi.is_enabled(settings),
             "useapi": useapi.is_enabled(settings),

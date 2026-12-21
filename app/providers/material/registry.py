@@ -43,6 +43,9 @@ MATERIAL_PROVIDER_REGISTRY = (
         "imagineart", "ai_video", "ImagineArt AI Video", label_key="ImagineArt AI Video",
     ),
     MaterialProviderSpec(
+        "beatapi", "ai_video", "BeatAPI AI Video", label_key="BeatAPI AI Video",
+    ),
+    MaterialProviderSpec(
         "openai_image", "ai_image", "OpenAI-compatible Image API",
         label_key="OpenAI Compatible Text-to-Image",
     ),
