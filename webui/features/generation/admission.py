@@ -7,7 +7,7 @@ from app.providers.material import image
 from app.providers.material.common import normalize_api_keys
 from app.providers.material.registry import VIDEO_SOURCE_GROUPS
 from app.services import (
-    aigei, hiapi_video, imagineart_video, infistar_video, jalapeno_video, loomloom,
+    aigei, beatapi_video, hiapi_video, imagineart_video, infistar_video, jalapeno_video, loomloom,
     material_billing, metaso_minimax, modelflare_video, pixelrouter_video, martllm_video, muapi, ofox, useapi,
     volcengine_seedance, voice, yir_video,
 )
@@ -195,6 +195,20 @@ def prepare_generation_inputs(
                 raise imagineart_video.ImagineArtVideoError("Confirm ImagineArt Charge Required")
             imagineart_charge_signature = settings.charge_signature()
         except imagineart_video.ImagineArtVideoError as exc:
+            raise GenerationAdmissionError(tr(str(exc)))
+
+    beatapi_charge_signature = None
+    if params.video_source == "beatapi":
+        try:
+            settings = beatapi_video.video_settings(
+                config.snapshot_config_with_pending(config.app)
+            )
+            if (not st.session_state.get("beatapi_confirm_charge", False)
+                    or st.session_state.get("beatapi_charge_scope")
+                    != material_charge_scope(settings.charge_signature(), params, voice_mode, uploaded_audio_id)):
+                raise beatapi_video.BeatAPIVideoError("Confirm BeatAPI Charge Required")
+            beatapi_charge_signature = settings.charge_signature()
+        except beatapi_video.BeatAPIVideoError as exc:
             raise GenerationAdmissionError(tr(str(exc)))
 
     modelflare_charge_signature = None
@@ -393,4 +407,6 @@ def prepare_generation_inputs(
            if martllm_charge_signature is not None else {}),
         **({"imagineart_charge_signature": imagineart_charge_signature}
            if imagineart_charge_signature is not None else {}),
+        **({"beatapi_charge_signature": beatapi_charge_signature}
+           if beatapi_charge_signature is not None else {}),
     }
